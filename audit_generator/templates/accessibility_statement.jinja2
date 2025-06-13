@@ -1,0 +1,154 @@
+<h1>Déclaration d’accessibilité</h1>
+
+<p>
+    {{ audit.entity_name[0]|upper}}{{audit.entity_name[1:] }} s’engage à rendre ses sites internet, intranet, extranet et ses
+    progiciels accessibles (et ses applications mobiles et mobilier urbain numérique) conformément à l’article 47 de la
+    loi n°2005-102 du 11 février 2005.
+</p>
+<p>
+    À cette fin, {{ audit.entity_name }} met en œuvre la stratégie et les actions suivantes.
+</p>
+
+<ul>
+    <li><a href="METTRE LE LIEN OU RETIRER SI INEXISTANT">Schéma pluriannuel de mise en accessibilité 2024–2026</a>&nbsp;;</li>
+    <li><a href="METTRE LE LIEN OU RETIRER SI INEXISTANT">Actions réalisées en 2022–2023</a>&nbsp;;</li>
+    <li><a href="METTRE LE LIEN OU RETIRER SI INEXISTANT">Plan d’actions 2024–2026</a>.</li>
+</ul>
+
+<p>
+    Cette déclaration d’accessibilité s’applique au site web
+    <strong><a href="{{ audit.website_url }}">{{ audit.website_name }}</a></strong>
+    (<code>{{ audit.website_url }}</code>).
+</p>
+
+
+<h2 id="etat-de-conformite">État de conformité</h2>
+
+<p>
+    {{ audit.website_name }} est <strong>
+        {%- if audit.compliance_percentage < 50 -%}
+            non-conforme
+        {%- elif audit.compliance_percentage < 100 -%}
+            partiellement conforme
+        {%- else -%}
+            conforme
+        {%- endif -%}
+    </strong> avec le référentiel général d’amélioration de l’accessibilité (RGAA), version {{ audit.rgaa_version }},
+    en raison des non-conformités et des dérogations énumérées ci-dessous.
+</p>
+
+<h3 id="resultats-des-tests">Résultats des tests</h3>
+
+<p>L’audit de conformité réalisé par {{ audit.auditor_company }} révèle que :</p>
+<ul>
+    <li><strong>{{ audit.compliance_percentage }}&nbsp;%</strong> des critères du RGAA version {{ audit.rgaa_version }} sont respectés&nbsp;;</li>
+    <li>le taux moyen de conformité du site s’élève à {{ audit.mean_compliance_percentage }}&nbsp;%&nbsp;;</li> <!-- Facultatif -->
+    <li>vous pouvez <a href="CHANGE_ME_URL_VERS_LA_GRILLE">cliquer ici pour télécharger la grille d’audit détaillée</a>.</li> <!-- Facultatif -->
+</ul>
+
+
+<h2 id="contenus-non-accessibles">Contenus non accessibles</h2>
+
+{% if audit.freetext_non_compliances %}
+<h3 id="non-conformites">Non-conformités</h3>
+<ul>
+    {%- for nc in audit.freetext_non_compliances %}
+        <li>{{ nc }}</li>
+    {%- endfor %}
+</ul>
+{% endif %}
+
+<h3 id="derogations-pour-charge-disproportionnee">Dérogations pour charge disproportionnée</h3>
+{% if audit.exemptions_for_disproportionate_burden %}
+<ul>
+    {%- for edb in audit.exemptions_for_disproportionate_burden %}
+        <li>{{ edb }}</li>
+    {%- endfor %}
+</ul>
+{% else %}
+<p>Aucune.</p>
+{% endif %}
+
+{% if audit.exclusions %}
+<h3 id="contenus-non-soumis-a-lobligation-daccessibilite">Contenus non soumis à l’obligation d’accessibilité</h3>
+<ul>
+    {%- for excl in audit.exclusions %}
+        <li>{{ excl }}</li>
+    {%- endfor %}
+</ul>
+{% endif %}
+
+
+<h2 id="etablissement-de-cette-declaration-daccessibilite">Établissement de cette déclaration d’accessibilité</h2>
+<p>
+    Cette déclaration a été établie le <time datetime="{{ audit.date.isoformat() }}">{{ audit.date.strftime('%d/%m/%Y') }}</time>.
+</p>
+
+<h3 id="technologies-utilisees-pour-la-realisation-du-site">Technologies utilisées pour la réalisation du site</h3>
+<ul>
+    {%- for tech in audit.website_tech %}
+        <li>{{ tech }}</li>
+    {%- endfor %}
+</ul>
+
+<h3 id="environnement-de-test">Environnement de test</h3>
+<p>
+    Les vérifications de restitution de contenus ont été réalisées sur la base de la combinaison fournie par la base de
+    référence du RGAA, avec les versions suivantes.
+</p>
+<ul>
+    {%- for env in audit.audit_test_environment %}
+        <li>{{ env }}</li>
+    {%- endfor %}
+</ul>
+
+<h3 id="outils-pour-evaluer-laccessibilite">Outils utilisés pour évaluer l’accessibilité</h3>
+<ul>
+    {%- for tool in audit.audit_tools %}
+        <li>{{ tool }}</li>
+    {%- endfor %}
+</ul>
+
+<h3 id="pages-du-site-ayant-fait-lobjet-de-la-verification-de-conformite">
+    Pages du site ayant fait l’objet de la vérification de conformité
+</h3>
+
+<ul>
+    {%- for page in audit.pages.values() %}
+        <li><a href="{{ page.url }}">{{ page.name }}</a></li>
+    {%- endfor %}
+</ul>
+
+<h2 id="retour-dinformation-et-contact">Retour d’information et contact</h2>
+<p>
+    Si vous n’arrivez pas à accéder à un contenu ou à un service, vous pouvez contacter le responsable de
+    {{ audit.website_name }} pour être orienté vers une alternative accessible ou obtenir le contenu
+    sous une autre forme.</p>
+{% if audit.website_contact_info or audit.website_contact_url %}
+<ul>
+    {% if audit.website_contact_url %}<li><a href="{{ audit.website_contact_url }}">Envoyer un message à l’équipe de {{ audit.website_name }}.</a></li>{% endif %}
+    {% if audit.website_contact_info %}<li>Contacter {{ audit.website_contact_info }}.</li>{% endif %}
+</ul>
+{% endif %}
+
+<h2 id="voies-de-recours">Voies de recours</h2>
+<p>
+    Si vous constatez un défaut d’accessibilité vous empêchant d’accéder à un contenu ou une fonctionnalité du site, que
+    vous nous le signalez et que vous ne parvenez pas à obtenir une réponse de notre part, vous êtes en droit de faire
+    parvenir vos doléances ou une demande de saisine au Défenseur des droits.
+</p>
+
+<p>Plusieurs moyens sont à votre disposition.</p>
+
+<ul>
+    <li>Écrire un message au <a href="https://www.defenseurdesdroits.fr">Défenseur des droits</a></li>
+    <li>Contacter le délégué du Défenseur des droits dans votre région</li>
+    <li>
+        Envoyer un courrier par la poste (gratuit, ne pas mettre de timbre).<br />
+        <address>
+            Défenseur des droits<br />
+            Libre réponse 71120<br />
+            75342 Paris CEDEX 07
+        </address>
+    </li>
+</ul>
