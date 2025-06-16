@@ -15,22 +15,30 @@ if TYPE_CHECKING:
 
 # TODO ajouter une simulation pour les corrections faciles (comme les isolées et les critiques)
 
+
 def generate_docx_report(audit: Audit) -> Document:
     doc = Document()
 
     footer = doc.sections[0].footer
-    footer.paragraphs[0].text = (f"Rapport d’audit — {audit.website_name} — {audit.auditor}\nRGAA {audit.rgaa_version}"
-                                 f"\t\t")
+    footer.paragraphs[0].text = (
+        f"Rapport d’audit — {audit.website_name} — {audit.auditor}\nRGAA {audit.rgaa_version}"
+        f"\t\t"
+    )
     add_page_number(footer.paragraphs[0])
 
-    doc.add_heading(f"Rapport d’audit d’accessibilité — RGAA {audit.rgaa_version} — {audit.website_name}", 0)
+    doc.add_heading(
+        f"Rapport d’audit d’accessibilité — RGAA {audit.rgaa_version} — {audit.website_name}",
+        0,
+    )
     doc.add_paragraph(f"Réalisé pour {audit.entity_name}", style="Subtitle")
 
     doc.add_paragraph()
     doc.add_paragraph()
     doc.add_paragraph()
 
-    doc.add_paragraph(f"Cet audit a été réalisé par {audit.auditor} — {audit.auditor_company}")
+    doc.add_paragraph(
+        f"Cet audit a été réalisé par {audit.auditor} — {audit.auditor_company}"
+    )
 
     doc.add_page_break()
     _generate_context_and_method(doc, audit)
@@ -551,8 +559,12 @@ def __generate_page_fix_details(doc: Document, error: CriteriaState):
         doc.add_paragraph(fx)
 
     if not error["how_to_fix"]:
-        print(f"[!] Aucune instruction de correction pour {error['page']} critère {error['criteria']} ({error['criteria_name']})")
-        doc.add_paragraph().add_run("Aucune instruction de correction fournie.").italic = True
+        print(
+            f"[!] Aucune instruction de correction pour {error['page']} critère {error['criteria']} ({error['criteria_name']})"
+        )
+        doc.add_paragraph().add_run(
+            "Aucune instruction de correction fournie."
+        ).italic = True
 
     if error["comments"]:
         for comment in error["comments"].split("\n\n"):

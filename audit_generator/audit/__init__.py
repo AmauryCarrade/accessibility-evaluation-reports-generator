@@ -6,11 +6,11 @@ from typing import TypedDict, Dict, List, Set
 
 from docx import Document
 
-from .exporter.report import generate_docx_report
-from .exporter.accessibility_statement import (
+from audit_generator.exporter.accessibility_statement import (
     generate_docx_accessibility_statement,
     generate_html_accessibility_statement,
 )
+from audit_generator.exporter.report import generate_docx_report
 
 CriteriaState = TypedDict(
     "CriteriaState",
@@ -41,7 +41,8 @@ AuditResults = TypedDict(
 )
 AuditErrors = Dict[str, Dict[str, List[CriteriaState]]]
 
-# FIXME Ajouter les transverses comme des anomalies isolées, *même si les transverses sont propagées*
+# FIXME Ajouter les transverses comme des anomalies isolées, *même si les transverses sont propagées
+
 
 class Audit:
     def __init__(self):
@@ -139,13 +140,16 @@ class Audit:
         self.docx_report.save(output_directory / f"{file_prefix}Rapport d’audit.docx")
 
         with open(
-                output_directory / f"{self.date:%Y-%m-%d}-déclaration-accessibilité.html", "w"
+            output_directory / f"{self.date:%Y-%m-%d}-déclaration-accessibilité.html",
+            "w",
         ) as f:
             f.write(self.html_accessibility_statement)
 
     def print_report_summary(self):
         print(f"Critères applicables : {len(self.applicable_criteria)}")
-        print(f"Critères validés     : {len(self.applicable_criteria) - len(self.failed_criteria)}")
+        print(
+            f"Critères validés     : {len(self.applicable_criteria) - len(self.failed_criteria)}"
+        )
         print(f"Critères invalidés   : {len(self.failed_criteria)}")
         print()
         print(f"Conformité         : {self.compliance} %")
@@ -165,6 +169,7 @@ class Audit:
     """
     List of pages with at least a non-N/A criteria (i.e. pages to be considered for compliance).
     """
+
     @property
     def pages_with_applicable_criteria(self) -> List[AuditPage]:
         return [page for page in self.pages.values() if "compliance" in page]
@@ -177,7 +182,9 @@ class Audit:
 
     @property
     def mean_compliance(self):
-        return mean([page["compliance"] for page in self.pages_with_applicable_criteria])
+        return mean(
+            [page["compliance"] for page in self.pages_with_applicable_criteria]
+        )
 
     @property
     def compliance_percentage(self) -> int:

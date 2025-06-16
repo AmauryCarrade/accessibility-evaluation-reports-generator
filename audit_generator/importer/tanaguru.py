@@ -143,7 +143,7 @@ def _extract_audit_page(ws: Worksheet, ws_name: str, audit: Audit) -> None:
         criteria = row[_COLUMN_CRITERIA].value
         criteria_status = str(row[_COLUMN_STATUS].value).lower()
 
-        highlights = ['3.3', '3.2', '7.1', '7.3', '8.7', '10.4', '10.7']
+        highlights = ["3.3", "3.2", "7.1", "7.3", "8.7", "10.4", "10.7"]
         if criteria in highlights and row[_COLUMN_HOW_TO_FIX].value:
             print(page_name, criteria, criteria_status)
             if page_name == "Unknown":
